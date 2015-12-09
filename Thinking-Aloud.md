@@ -23,6 +23,10 @@ There is significant conceptual overlap between these applications. The applicat
 
 Currently the device repo contains code for auto installing software (any software, relying on any package, which does anything). This is intended to be used on devices for automatically installing small pieces of software to interact with local hardware in a user friendly way, and eventually to supervise the applications and restart them. This code would also be useful on the hub, for installing automation scripts which control the smart house.
 
+## Proposal
+
+Remove the Device repo and merge all the work into hub. Devices with a full linux install (e.g. RPi0) run an instance of hub with a different configuration to the server (e.g. different user setup, more automated setup, no UI served or even installed).
+
 #### Advantage
 
 The advantage of doing this is obviously that we only have one single codebase to maintain! process supervision/management, local request proxying, database management all only have to be done once.
@@ -30,10 +34,6 @@ The advantage of doing this is obviously that we only have one single codebase t
 #### Disadvantage
 
 The software on devices probably becomes a little more weighty as it will support some unused features. Size of binary is probably not a significant concern when we are aiming for full linux running on the nodes. This may make a unikernel approach harder in the future, but that's a pi-in-the-sky idea anyway.
-
-## Proposal
-
-Remove the Device repo and merge all the work into hub. Devices with a full linux install (e.g. RPi0) run an instance of hub with a different configuration to the server (e.g. different user setup, more automated setup, no UI served or even installed).
 
 ## Other Devices
 
