@@ -16,3 +16,7 @@ The rust parts of Hub and Device may have enough overlap to be the *same* applic
   - Users
   - Permissions
   - Logs?
+
+## Overlap
+
+There is significant conceptual overlap between these applications. The application can likely be exactly the same application, with the device instances simply not running any user/permissions management in their local databases (most likely implemented as them only having one single user, with all permissions, this is the identity the server sends requests as after it has validated them).
